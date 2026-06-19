@@ -107,7 +107,7 @@ A single-job reusable workflow that provisions CloudStack infrastructure and out
 
 **Triggers:** `workflow_dispatch` for direct use and `workflow_call` for invocation by external repositories. Both triggers accept the same inputs, though `workflow_call` uses `type: string` where `workflow_dispatch` uses `type: choice` (unsupported by `workflow_call`). Boolean and number types are shared as-is.
 
-**Single checkout:** The workflow checks out only the infrastructure scripts from `gmautner/locaweb-cloud-provision` into `_infra/`. Application code is not needed at the infra layer — the caller handles that in its own deploy job.
+**Single checkout:** The workflow checks out only the infrastructure scripts from `locaweb/locaweb-cloud-provision` into `_infra/`. Application code is not needed at the infra layer — the caller handles that in its own deploy job.
 
 **Concurrency:** Shares a per-environment concurrency group (`infra-${{ github.repository }}-${{ inputs.env_name }}`) with `teardown.yml` to prevent overlapping infrastructure operations on the same environment. Deploying to "staging" does not block "production". `cancel-in-progress` is false so queued runs wait rather than cancel.
 
@@ -139,7 +139,7 @@ A single-job reusable workflow that provisions CloudStack infrastructure and out
 
 **Step sequence:**
 
-1. **Checkout infrastructure scripts** -- `actions/checkout@v4` with `repository: gmautner/locaweb-cloud-provision` and `path: _infra`.
+1. **Checkout infrastructure scripts** -- `actions/checkout@v4` with `repository: locaweb/locaweb-cloud-provision` and `path: _infra`.
 2. **Compute infrastructure cache key** -- Hashes `toJSON(inputs)` via `sha256sum` to produce a deterministic cache key that captures every workflow input.
 3. **Cache infrastructure state** -- Uses `actions/cache@v4` to cache `/tmp/provision-output.json` keyed by `infra-{repository}-{env_name}-{hash}`. Bypassed when `recover: true`. On cache hit, steps 4-7 and 10 are skipped (see ADR-026).
 4. **Build configuration** *(skipped on cache hit)* -- Inline Python assembles workflow inputs into a JSON config file at `/tmp/config.json`.
@@ -174,7 +174,7 @@ A two-job `workflow_dispatch` workflow for internal development and E2E testing.
 
 A reusable workflow that destroys all CloudStack resources in reverse creation order. Supports both `workflow_dispatch` and `workflow_call` triggers. Uses the same CloudMonkey installation pattern as the provision workflow. Shares the per-environment `infra-${{ github.repository }}-${{ inputs.env_name }}` concurrency group with `provision.yml`.
 
-**Dual checkout:** Unlike provision.yml, the teardown workflow only needs the infrastructure scripts (no application code), so it performs a single checkout of `gmautner/locaweb-cloud-provision` into `_infra/`.
+**Dual checkout:** Unlike provision.yml, the teardown workflow only needs the infrastructure scripts (no application code), so it performs a single checkout of `locaweb/locaweb-cloud-provision` into `_infra/`.
 
 **Workflow inputs:**
 

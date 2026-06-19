@@ -11,7 +11,7 @@ This repo includes a [Claude Code skill](https://docs.anthropic.com/en/docs/clau
 ```bash
 # Download the skill from GitHub
 curl -L -o /tmp/locaweb-cloud-provision.skill \
-  https://github.com/gmautner/locaweb-cloud-provision/raw/main/locaweb-cloud-provision.skill
+  https://github.com/locaweb/locaweb-cloud-provision/raw/main/locaweb-cloud-provision.skill
 
 # Extract into your repo's skill directory
 mkdir -p .claude/skills
@@ -21,7 +21,7 @@ unzip /tmp/locaweb-cloud-provision.skill -d .claude/skills/
 Or with the GitHub CLI:
 
 ```bash
-gh api repos/gmautner/locaweb-cloud-provision/contents/locaweb-cloud-provision.skill \
+gh api repos/locaweb/locaweb-cloud-provision/contents/locaweb-cloud-provision.skill \
   --jq '.download_url' | xargs curl -L -o /tmp/locaweb-cloud-provision.skill
 
 mkdir -p .claude/skills

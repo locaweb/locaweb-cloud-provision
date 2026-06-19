@@ -16,7 +16,7 @@ We add `workflow_call` alongside the existing `workflow_dispatch` trigger in bot
 
 ### Dual checkout pattern
 
-When called from an external repository, the runner's default checkout (`actions/checkout@v4`) retrieves the **caller's** application code (Dockerfile, source code). A second checkout retrieves the **infrastructure scripts** from `gmautner/locaweb-cloud-provision` into a subdirectory called `_infra/`:
+When called from an external repository, the runner's default checkout (`actions/checkout@v4`) retrieves the **caller's** application code (Dockerfile, source code). A second checkout retrieves the **infrastructure scripts** from `locaweb/locaweb-cloud-provision` into a subdirectory called `_infra/`:
 
 ```yaml
 - name: Checkout application repository
@@ -25,7 +25,7 @@ When called from an external repository, the runner's default checkout (`actions
 - name: Checkout infrastructure scripts
   uses: actions/checkout@v4
   with:
-    repository: gmautner/locaweb-cloud-provision
+    repository: locaweb/locaweb-cloud-provision
     path: _infra
 ```
 
@@ -33,7 +33,7 @@ All script references in the workflow use `_infra/scripts/` paths. This works fo
 - **Internal** (`workflow_dispatch`): the first checkout gets locaweb-cloud-provision itself (which contains the app and scripts), and the second checkout redundantly places the same scripts under `_infra/`. The `_infra/scripts/` paths resolve correctly.
 - **External** (`workflow_call`): the first checkout gets the caller's app code, and the second checkout provides the infrastructure scripts. The `_infra/scripts/` paths resolve to the infra repo's scripts.
 
-The teardown workflow only needs the infrastructure scripts (no application code), so it performs a single checkout of `gmautner/locaweb-cloud-provision` into `_infra/`.
+The teardown workflow only needs the infrastructure scripts (no application code), so it performs a single checkout of `locaweb/locaweb-cloud-provision` into `_infra/`.
 
 ### Input and secret contract
 
@@ -74,7 +74,7 @@ These are mapped from the deploy job's step outputs.
 
 ### Negative
 
-- The `uses:` path is verbose (`gmautner/locaweb-cloud-provision/.github/workflows/provision.yml@main`) — GitHub requires reusable workflows to live in `.github/workflows/`.
+- The `uses:` path is verbose (`locaweb/locaweb-cloud-provision/.github/workflows/provision.yml@main`) — GitHub requires reusable workflows to live in `.github/workflows/`.
 - The dual checkout adds a redundant clone in internal mode (the infra scripts are checked out twice). This is harmless but slightly wasteful (~2s).
 - `workflow_call` does not support `choice` input types, so callers don't get dropdown menus for zone and plan inputs. Values are validated downstream by the scripts.
 - Secrets must be passed explicitly by external callers (no `secrets: inherit` across organizations).
@@ -91,7 +91,7 @@ permissions:
   packages: write
 jobs:
   deploy:
-    uses: gmautner/locaweb-cloud-provision/.github/workflows/provision.yml@main
+    uses: locaweb/locaweb-cloud-provision/.github/workflows/provision.yml@main
     with:
       zone: "ZP01"
       domain: "myapp.example.com"

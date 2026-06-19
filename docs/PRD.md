@@ -245,7 +245,7 @@ permissions:
   packages: write
 jobs:
   infra:
-    uses: gmautner/locaweb-cloud-provision/.github/workflows/provision.yml@main
+    uses: locaweb/locaweb-cloud-provision/.github/workflows/provision.yml@main
     with:
       env_name: "production"
       zone: "ZP01"
@@ -276,7 +276,7 @@ on:
   workflow_dispatch:
 jobs:
   teardown:
-    uses: gmautner/locaweb-cloud-provision/.github/workflows/teardown.yml@main
+    uses: locaweb/locaweb-cloud-provision/.github/workflows/teardown.yml@main
     with:
       env_name: "production"
       zone: "ZP01"

@@ -54,7 +54,7 @@ jobs:
       - name: Checkout infrastructure scripts
         uses: actions/checkout@v5
         with:
-          repository: gmautner/locaweb-cloud-provision
+          repository: locaweb/locaweb-cloud-provision
           path: _infra
 
       - name: Extract SSH keys
