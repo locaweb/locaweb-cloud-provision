@@ -2,45 +2,27 @@
 
 Reusable GitHub Actions workflows that deploy containerized web applications to Locaweb Cloud. Provisions CloudStack infrastructure (VMs, networks, disks, firewall rules, snapshots) and deploys containers via Kamal 2 with zero-downtime proxy.
 
-## Usage with Claude Code
+## Usage with AI coding agents
 
-This repo includes a [Claude Code skill](https://docs.anthropic.com/en/docs/claude-code) that guides agents through setting up any repository for deployment to Locaweb Cloud. Install the skill and Claude will know how to write workflows, configure secrets, adapt Dockerfiles, manage environments, and more.
+Agent guidance for deploying to this platform lives in [Cofounder](https://github.com/locaweb/cofounder), which installs a set of skills (including `cofounder-app-deploy`, the deploy skill for these workflows) into your project for Claude Code and other agents. It is the single source of truth for agent-facing deployment instructions — this repo no longer ships its own skill bundle.
 
-### Install the skill
-
-```bash
-# Download the skill from GitHub
-curl -L -o /tmp/locaweb-cloud-provision.skill \
-  https://github.com/locaweb/locaweb-cloud-provision/raw/main/locaweb-cloud-provision.skill
-
-# Extract into your repo's skill directory
-mkdir -p .claude/skills
-unzip /tmp/locaweb-cloud-provision.skill -d .claude/skills/
-```
-
-Or with the GitHub CLI:
+Run the installer from inside your project directory:
 
 ```bash
-gh api repos/locaweb/locaweb-cloud-provision/contents/locaweb-cloud-provision.skill \
-  --jq '.download_url' | xargs curl -L -o /tmp/locaweb-cloud-provision.skill
-
-mkdir -p .claude/skills
-unzip /tmp/locaweb-cloud-provision.skill -d .claude/skills/
+/bin/bash -c "$(curl -fsSL https://cofounder.locaweb.com.br/install.sh)"
 ```
 
-Claude Code automatically detects the skill from `.claude/skills/locaweb-cloud-provision/SKILL.md`. No other configuration is needed.
-
-### What the skill covers
+The `cofounder-app-deploy` skill covers:
 
 - Writing deploy and teardown caller workflows with all available inputs
 - Configuring GitHub repo secrets (CloudStack keys, SSH key, Postgres credentials)
-- Dockerfile requirements (port 80, health check, worker command)
+- Dockerfile requirements (port 80, `/up` health check, worker command)
 - Environment variables and secrets in dotenv format
 - VM plan selection and scaling (vertical for web/db, horizontal for workers)
 - Disk sizing and growth
-- Custom domain setup with Let's Encrypt SSL
-- Teardown process and how to infer deployment parameters
-- Platform constraints (Postgres-only, no Redis/Kafka/etc.)
+- TLS everywhere (automatic Let's Encrypt certificates for nip.io and custom domains)
+- Teardown process and operations on live infrastructure
+- Platform constraints (single web VM, single Dockerfile, accessory model)
 
 ## Documentation
 
